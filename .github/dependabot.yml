@@ -1,0 +1,7 @@
+# Keeps the GitHub Actions current. They're pinned by commit SHA for supply-chain safety.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
