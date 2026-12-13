@@ -62,6 +62,11 @@ alice ──consents──▶ demo-agent ──token (aud=MCP server)──▶ M
 - **Transport:** plain HTTP on localhost. Use HTTPS everywhere else.
 - **Refresh tokens and SSE responses:** not covered.
 
+## Next steps
+
+- **Build it with the SDK:** the official [Understanding Authorization in MCP](https://modelcontextprotocol.io/docs/tutorials/security/authorization) tutorial covers the client-to-MCP-server half using the official SDKs, on spec 2026-07-28. It doesn't cover the downstream token exchange.
+- **The same flow on a real identity provider:** [MCP on-behalf-of](https://dev.to/cr0hn/mcp-on-behalf-of-how-an-mcp-server-calls-your-api-as-the-user-without-forwarding-their-token-527b) runs this exchange on Keycloak. It also measures where a real IdP differs from the ideal shown here: Keycloak adds no `act` claim; asking for a scope the user lacks returns a token with an *empty* scope instead of an error; and the exchanged token keeps the original's expiry. Test your own IdP for each of these.
+
 ## Going further
 
 - **Sender-constrained tokens ([DPoP, RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)).** PKCE protects the authorization code; DPoP binds the *access token* to a key the client holds, so a leaked token is useless on its own.
