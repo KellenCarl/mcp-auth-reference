@@ -3,7 +3,7 @@
 A small, runnable reference for securing a remote MCP server that calls another API
 **on the user's behalf**. It targets the MCP spec revision
 [**2026-07-28**](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
-It uses the Python 3.10+ standard library and nothing else, so every protocol message is
+It uses the Python 3.11+ standard library and nothing else, so every protocol message is
 in plain sight.
 
 ```
